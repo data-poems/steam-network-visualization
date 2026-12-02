@@ -1,8 +1,8 @@
 """
 Build Steam game data from the fronkongames Kaggle dataset (122K games, Jan 2026).
 
-Uses the fronkongames CSV as the PRIMARY data source (not a join with our old CSV).
-This gives us games through 2025, with genres, tags, developer, publisher, and
+Uses the fronkongames CSV as the PRIMARY data source (not a join with the old CSV).
+This includes games through 2025, with genres, tags, developer, publisher, and
 review counts directly from the dataset.
 
 Output:
@@ -11,10 +11,11 @@ Output:
 
 The fronkongames CSV has a header bug: "DiscountDLC count" is actually two
 columns (Discount, DLC count), so all columns from index 8+ are offset by 1.
-We handle this by reading raw rows and using corrected indices.
+I read raw rows and use corrected indices to handle this.
 """
 
 import csv
+import os
 import json
 import re
 import time
@@ -22,7 +23,7 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
-DATA_DIR = Path('/home/coolhand/html/datavis/data_trove/entertainment/gaming')
+DATA_DIR = Path(os.environ.get('STEAM_DATA_DIR', Path(__file__).parent / 'data'))
 ENRICHED_CSV = DATA_DIR / 'enriched' / 'games.csv'
 OUTPUT_DIR = Path(__file__).parent
 

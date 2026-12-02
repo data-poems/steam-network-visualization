@@ -731,25 +731,25 @@
 
     if (hoveredItem.type === 'genre') {
       const p = hoveredItem.data;
-      html = `<b>${p.name}</b>\n`;
+      html = `<b>${SteamViz.escapeHTML(p.name)}</b>\n`;
       html += `${p.count.toLocaleString()} games\n`;
       html += `Avg rating: ${p.avgRating.toFixed(1)}%\n`;
       html += `Avg price: $${p.avgPrice.toFixed(2)}\n`;
       if (p.topGame) {
-        html += `Top: ${p.topGame[0]}`;
+        html += `Top: ${SteamViz.escapeHTML(p.topGame[0])}`;
       }
     } else if (hoveredItem.type === 'developer') {
       const p = hoveredItem.data;
-      html = `<b>${p.name}</b>\n`;
+      html = `<b>${SteamViz.escapeHTML(p.name)}</b>\n`;
       html += `${p.count} games in this genre\n`;
       html += `Avg rating: ${p.avgRating.toFixed(1)}%`;
     } else if (hoveredItem.type === 'game') {
       const game = hoveredItem.data.game;
-      html = `<b>${game[0]}</b>\n`;
+      html = `<b>${SteamViz.escapeHTML(game[0])}</b>\n`;
       html += `Year: ${game[1]}\n`;
       html += `Rating: ${game[2]}% (${game[3].toLocaleString()} reviews)\n`;
       html += `Price: $${game[4]}\n`;
-      html += `Developer: ${game[8] || 'Unknown'}`;
+      html += `Developer: ${SteamViz.escapeHTML(game[8] || 'Unknown')}`;
     } else if (hoveredItem.type === 'center') {
       if (drillLevel > 0) {
         html = 'Click to go back';

@@ -724,9 +724,10 @@
     </div>
 
     <footer>
-        Data: Steam Store / Kaggle | Viz: <a href="https://lukesteuber.com">Luke Steuber</a>
+        Data: Steam Store / Kaggle
     </footer>
 
+    <script src="steam-shared.js"></script>
     <script>
     (function() {
         'use strict';
@@ -874,7 +875,7 @@
         // ═══════════════════════════════════
         // DATA LOADING
         // ═══════════════════════════════════
-        const _v = 'v=7';  // Bump to bust browser cache after data changes
+        const _v = 'v=8';  // Bump to bust browser cache after data changes
 
         (async () => {
             const t0 = performance.now();
@@ -1580,7 +1581,7 @@
 
             let html = `
                 <div class="info-row"><span>Year</span><span class="info-value">${item[1]}</span></div>
-                <div class="info-row"><span>Rating</span><span class="info-value" style="color:${RATING_COLORS[item[5]]}">${ratingNames[item[5]]}</span></div>
+                <div class="info-row"><span>Rating</span><span class="info-value" style="color:${RATING_COLORS[item[5]]}">${SteamViz.escapeHTML(ratingNames[item[5]])}</span></div>
                 <div class="info-rating-bar"><div class="info-rating-fill" style="width:${item[2]}%; background:${RATING_COLORS[item[5]]}"></div></div>
                 <div class="info-row"><span>Approval</span><span class="info-value">${item[2]}%</span></div>
                 <div class="info-row"><span>Reviews</span><span class="info-value">${item[3].toLocaleString()}</span></div>
@@ -1588,13 +1589,13 @@
             `;
 
             if (genres) {
-                html += `<div class="info-row"><span>Genres</span><span class="info-value" style="font-size:0.7rem; text-align:right;">${genres}</span></div>`;
+                html += `<div class="info-row"><span>Genres</span><span class="info-value" style="font-size:0.7rem; text-align:right;">${SteamViz.escapeHTML(genres)}</span></div>`;
             }
             if (tags) {
-                html += `<div class="info-row"><span>Tags</span><span class="info-value" style="font-size:0.65rem; color:#aaa; text-align:right;">${tags}</span></div>`;
+                html += `<div class="info-row"><span>Tags</span><span class="info-value" style="font-size:0.65rem; color:#aaa; text-align:right;">${SteamViz.escapeHTML(tags)}</span></div>`;
             }
             if (developer) {
-                html += `<div class="info-row"><span>Developer</span><span class="info-value" style="font-size:0.7rem; text-align:right;">${developer}</span></div>`;
+                html += `<div class="info-row"><span>Developer</span><span class="info-value" style="font-size:0.7rem; text-align:right;">${SteamViz.escapeHTML(developer)}</span></div>`;
             }
 
             if (item._neighbors && item._neighbors.length > 0) {
@@ -1602,7 +1603,7 @@
                     <div class="info-connections">
                         <div class="info-connections-title">Player connections (${item._neighbors.length}):</div>
                         ${item._neighbors.slice(0, 15).map(c =>
-                            `<div class="connection-item" data-title="${c.title.replace(/"/g, '&quot;')}">${c.title} <span style="color:#666">(${c.weight.toLocaleString()})</span></div>`
+                            `<div class="connection-item" data-title="${SteamViz.escapeHTML(c.title)}">${SteamViz.escapeHTML(c.title)} <span style="color:#666">(${c.weight.toLocaleString()})</span></div>`
                         ).join('')}
                     </div>
                 `;
@@ -1725,7 +1726,7 @@
             // Show top 10 genres as filter pills
             const topGenres = genreNames.slice(0, 10);
             container.innerHTML = topGenres.map((name, i) =>
-                `<button class="genre-pill" data-idx="${i}">${name}</button>`
+                `<button class="genre-pill" data-idx="${i}">${SteamViz.escapeHTML(name)}</button>`
             ).join('');
 
             container.querySelectorAll('.genre-pill').forEach(pill => {
@@ -1817,8 +1818,8 @@
 
             searchResults.innerHTML = matches.map((g, i) =>
                 `<div class="search-result" data-idx="${i}">
-                    <div class="search-result-title">${g[0]}${g._netNode ? ' \u{1F517}' : ''}</div>
-                    <div class="search-result-meta">${g[1]} &middot; ${ratingNames[g[5]]} &middot; ${g[3].toLocaleString()} reviews</div>
+                    <div class="search-result-title">${SteamViz.escapeHTML(g[0])}${g._netNode ? ' \u{1F517}' : ''}</div>
+                    <div class="search-result-meta">${g[1]} &middot; ${SteamViz.escapeHTML(ratingNames[g[5]])} &middot; ${g[3].toLocaleString()} reviews</div>
                 </div>`
             ).join('');
 
@@ -2057,7 +2058,6 @@
     </script>
 
     <!-- ═══ VIEW MODULES ═══ -->
-    <script src="steam-shared.js"></script>
     <script src="chord.js"></script>
     <script src="force.js"></script>
     <script src="treemap.js"></script>

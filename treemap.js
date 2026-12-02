@@ -625,11 +625,11 @@
     const ratingIdx = getRatingIndex(devData.avgRating);
     const ratingName = data.ratingNames[ratingIdx];
 
-    let html = `<strong>${devData.name}</strong><br>`;
+    let html = `<strong>${SteamViz.escapeHTML(devData.name)}</strong><br>`;
     html += `Games: ${devData.games.length}<br>`;
     html += `Total Reviews: ${devData.totalReviews.toLocaleString()}<br>`;
-    html += `Avg Rating: ${devData.avgRating.toFixed(1)}% (${ratingName})<br>`;
-    html += `Top Game: ${topGame[0]} (${topGame[3].toLocaleString()} reviews)`;
+    html += `Avg Rating: ${devData.avgRating.toFixed(1)}% (${SteamViz.escapeHTML(ratingName)})<br>`;
+    html += `Top Game: ${SteamViz.escapeHTML(topGame[0])} (${topGame[3].toLocaleString()} reviews)`;
 
     tip.show(html, clientX, clientY);
   }
