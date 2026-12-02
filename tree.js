@@ -427,13 +427,13 @@
     } else if (node.depth === 1) {
       // Genre
       const topDev = getTopDeveloper(node);
-      return `<strong>${node.data.name}</strong> (Genre)<br>
+      return `<strong>${SteamViz.escapeHTML(node.data.name)}</strong> (Genre)<br>
         ${node.data.totalGames.toLocaleString()} games<br>
-        Top dev: ${topDev}`;
+        Top dev: ${SteamViz.escapeHTML(topDev)}`;
     } else if (node.depth === 2) {
       // Tag
       const avgRating = node.data.avgRating.toFixed(1);
-      return `<strong>${node.data.name}</strong> (Tag)<br>
+      return `<strong>${SteamViz.escapeHTML(node.data.name)}</strong> (Tag)<br>
         ${node.data.tagGames} games<br>
         Avg rating: ${avgRating}%`;
     } else {
@@ -442,10 +442,10 @@
       const [name, year, ratio, reviews, price, ratingIdx] = game;
       const rating = data.ratingNames[ratingIdx] || 'Unknown';
 
-      return `<strong>${name}</strong><br>
-        Developer: ${game[8] || 'Unknown'}<br>
+      return `<strong>${SteamViz.escapeHTML(name)}</strong><br>
+        Developer: ${SteamViz.escapeHTML(game[8] || 'Unknown')}<br>
         Year: ${year}<br>
-        Rating: ${rating} (${ratio.toFixed(1)}%)<br>
+        Rating: ${SteamViz.escapeHTML(rating)} (${ratio.toFixed(1)}%)<br>
         Reviews: ${reviews.toLocaleString()}<br>
         Price: $${price.toFixed(2)}`;
     }

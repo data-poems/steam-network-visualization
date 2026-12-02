@@ -1,6 +1,7 @@
 """
-Extract ALL Steam games from 2005+ into a compact JSON for the multi-view visualization.
-Uses packed arrays for minimal file size.
+Legacy catalog builder. Its platform-flag records are incompatible with the current
+visualization. Use enrich_data.py for steam_all_2005.json instead.
+This script writes only steam_all_legacy.json for reference.
 
 Output format:
 {
@@ -11,11 +12,12 @@ Output format:
 """
 
 import csv
+import os
 import json
 from pathlib import Path
 
-DATA_DIR = Path('/home/coolhand/html/datavis/data_trove/entertainment/gaming')
-OUTPUT = Path(__file__).parent / 'steam_all_2005.json'
+DATA_DIR = Path(os.environ.get('STEAM_DATA_DIR', Path(__file__).parent / 'data'))
+OUTPUT = Path(__file__).parent / 'steam_all_legacy.json'
 
 MIN_YEAR = 2005
 

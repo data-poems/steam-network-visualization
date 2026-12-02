@@ -18,6 +18,7 @@ Output: steam_network.json
 """
 
 import csv
+import os
 import json
 import gc
 import sys
@@ -29,7 +30,7 @@ import re
 
 # -- Configuration ----------------------------------------------------------
 
-DATA_DIR = Path('/home/coolhand/html/datavis/data_trove/entertainment/gaming')
+DATA_DIR = Path(os.environ.get('STEAM_DATA_DIR', Path(__file__).parent / 'data'))
 REVIEWS_DIR = DATA_DIR / 'reviews_2024' / 'SteamReviews2024'
 ENRICHED_CSV = DATA_DIR / 'enriched' / 'games.csv'
 OUTPUT = Path(__file__).parent / 'steam_network.json'

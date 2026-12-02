@@ -136,7 +136,14 @@
     };
   }
 
+  /** Escape imported text for HTML text and quoted attribute values. */
+  function escapeHTML(value) {
+    const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+    return String(value ?? '').replace(/[&<>"']/g, ch => entities[ch]);
+  }
+
   window.SteamViz = {
+    escapeHTML,
     GENRE_PALETTE,
     genreColor(i) {
       if (i == null || i < 0) return '#888';

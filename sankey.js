@@ -512,7 +512,7 @@
     const pct = ((node.value / total) * 100).toFixed(1);
 
     const html = `
-      <div style="font-weight: 600; margin-bottom: 4px;">${node.label}</div>
+      <div style="font-weight: 600; margin-bottom: 4px;">${SteamViz.escapeHTML(node.label)}</div>
       <div>${node.value.toLocaleString()} games (${pct}%)</div>
     `;
 
@@ -528,7 +528,7 @@
 
     const html = `
       <div style="font-weight: 600; margin-bottom: 4px;">
-        ${flow.from.label} → ${flow.to.label}
+        ${SteamViz.escapeHTML(flow.from.label)} → ${SteamViz.escapeHTML(flow.to.label)}
       </div>
       <div>${flow.value.toLocaleString()} games (${pct}%)</div>
     `;
